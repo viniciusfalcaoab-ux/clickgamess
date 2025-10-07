@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Click Money Game</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  #clickBtn {
+    font-size: 2rem;
+    padding: 30px 50px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  }
+
+  #clickBtn:active {
+    transform: scale(0.95);
+  }
+
+  #info {
+    margin-top: 20px;
+    font-size: 1.2rem;
+  }
+
+  #store {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .upgradeBtn {
+    background: #222;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s, transform 0.1s;
+  }
+
+  .upgradeBtn:active {
+    transform: scale(0.95);
+  }
+
+  #message {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: gold;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>💰 Click Money Game 💰</h1>
+
+<p id="info">Cliques: 0</p>
+<p id="autoInfo">Cliques automáticos: 0 /s</p>
+
+<button id="clickBtn" style="background: red;">CLICK!</button>
+
+<div id="store">
+  <button class="upgradeBtn" onclick="buyAutoClick(10, 100)">Comprar +10 auto cliques (100 cliques)</button>
+  <button class="upgradeBtn" onclick="buyAutoClick(100, 1000)">Comprar +100 auto cliques (1.000 cliques)</button>
+  <button class="upgradeBtn" onclick="buyAutoClick(1000, 5000)">Comprar +1.000 auto cliques (5.000 cliques)</button>
+  <button class="upgradeBtn" onclick="buyAutoClick(10000, 20000)">Comprar +10.000 auto cliques (20.000 cliques)</button>
+  <button class="upgradeBtn" onclick="buyAutoClick(30000, 50000)">Comprar +30.000 auto cliques (50.000 cliques)</button>
+</div>
+
+<p id="message"></p>
+
+<audio id="clickSound" src="https://freesound.org/data/previews/256/256113_3263906-lq.mp3"></audio>
+<audio id="buySound" src="https://freesound.org/data/previews/320/320655_5260870-lq.mp3"></audio>
+
+<script>
+let clicks = 0;
+let autoClicks = 0;
+const clickBtn = document.getElementById("clickBtn");
+const info = document.getElementById("info");
+const autoInfo = document.getElementById("autoInfo");
+const message = document.getElementById("message");
+const clickSound = document.getElementById("clickSound");
+const buySound = document.getElementById("buySound");
+
+// Atualiza os textos
+function updateInfo() {
+  info.textContent = `Cliques: ${clicks.toLocaleString()}`;
+  autoInfo.textContent = `Cliques automáticos: ${autoClicks.toLocaleString()} /s`;
+}
+
+// Clique manual
+clickBtn.addEventListener("click", () => {
+  clicks++;
+  clickSound.play();
+  updateInfo();
+});
+
+// Sistema de auto cliques
+setInterval(() => {
+  if (autoClicks > 0) {
+    clicks += autoClicks;
+    updateInfo();
+  }
+}, 1000);
+
+// Loja de upgrades
+function buyAutoClick(amount, cost) {
+  if (clicks >= cost) {
+    clicks -= cost;
+    autoClicks += amount;
+    buySound.play();
+    updateInfo();
+    updateButtonColor();
+    checkMessage();
+  } else {
+    alert("Você não tem cliques suficientes!");
+  }
+}
+
+// Muda cor do botão conforme nível
+function updateButtonColor() {
+  if (clicks >= 50000) clickBtn.style.background = "gold";
+  else if (clicks >= 20000) clickBtn.style.background = "blue";
+  else if (clicks >= 5000) clickBtn.style.background = "green";
+  else if (clicks >= 1000) clickBtn.style.background = "yellow";
+  else if (clicks >= 100) clickBtn.style.background = "orange";
+  else clickBtn.style.background = "red";
+}
+
+// Mensagem final
+function checkMessage() {
+  if (clicks >= 50000) {
+    message.textContent = "✨ Parabéns! Você ficou rico! ✨";
+  }
+}
+
+updateInfo();
+</script>
+
+</body>
+</html>
